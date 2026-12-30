@@ -1,296 +1,472 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How Are You Today? ♡</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe4ef">
+    <title>How Are You Today? ♡</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap');
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-    font-family: 'Quicksand', sans-serif;
-    background: linear-gradient(135deg, #ffe4ef, #ffd1e3, #fce7f3);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe4ef, #ffd1e3, #fce7f3);
 
-.container {
-    width: 100%;
-    max-width: 470px;
-    padding: 40px 28px;
-    background: #fffafd;
-    border: 2px solid white;
-    border-radius: 30px;
-    text-align: center;
-    box-shadow: 0 15px 40px #e78bb54d;
-}
+            min-height: 100vh;
+            min-height: 100svh;
 
-.page {
-    display: none;
-}
+            display: flex;
+            justify-content: center;
+            align-items: center;
 
-.page.active {
-    display: block;
-    animation: fadeIn .4s ease;
-}
+            padding: 30px 20px;
+        }
 
-.decoration {
-    font-size: 30px;
-    color: #f28bb5;
-    margin-bottom: 20px;
-    letter-spacing: 8px;
-}
+        .container {
+            width: 100%;
+            max-width: 470px;
 
-h1 {
-    color: #d94f87;
-    font-size: 26px;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
+            padding: 40px 28px;
 
-p {
-    color: #a66b86;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
+            background: #fffafd;
+            border: 2px solid white;
+            border-radius: 30px;
 
-.button-group {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
+            text-align: center;
+            box-shadow: 0 15px 40px #e78bb54d;
+        }
 
-button {
-    width: 100%;
-    padding: 15px;
-    border: 2px solid #ffc1d8;
-    border-radius: 16px;
-    background: #ffe1ed;
-    color: #c94d80;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .3s ease;
-}
+        .page {
+            display: none;
+        }
 
-button:hover {
-    background: #f58db7;
-    color: white;
-    border-color: #f58db7;
-    transform: translateY(-3px);
-    box-shadow: 0 7px 15px #e78bb54d;
-}
+        .page.active {
+            display: block;
+            animation: fadeIn .4s ease;
+        }
 
-button:active {
-    transform: scale(.97);
-}
+        .decoration {
+            font-size: 30px;
+            color: #f28bb5;
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+        }
 
-.result-emoji {
-    font-size: 60px;
-    margin-bottom: 18px;
-}
+        h1 {
+            color: #d94f87;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
 
-textarea {
-    width: 100%;
-    min-height: 130px;
-    resize: vertical;
-    padding: 15px;
-    border: 2px solid #ffc1d8;
-    border-radius: 16px;
-    outline: none;
-    background: #fff5fa;
-    color: #a34c76;
-    font-family: inherit;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
+        p {
+            color: #a66b86;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
 
-textarea:focus {
-    border-color: #f58db7;
-}
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
 
-textarea::placeholder {
-    color: #d49ab3;
-}
+        button {
+            width: 100%;
+            min-height: 48px;
 
-.back-button {
-    margin-top: 13px;
-    background: transparent;
-    border-color: #f5b4ce;
-}
+            padding: 15px;
 
-.primary-button {
-    background: #f58db7;
-    color: white;
-}
+            border: 2px solid #ffc1d8;
+            border-radius: 16px;
 
-.small-text {
-    font-size: 12px;
-    color: #c28aa4;
-    margin-top: 15px;
-    margin-bottom: 0;
-}
+            background: #ffe1ed;
+            color: #c94d80;
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-</style>
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        button:hover {
+            background: #f58db7;
+            color: white;
+            border-color: #f58db7;
+
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px #e78bb54d;
+        }
+
+        button:active {
+            transform: scale(.97);
+        }
+
+        .result-emoji {
+            font-size: 60px;
+            margin-bottom: 18px;
+        }
+
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 130px;
+
+            resize: vertical;
+
+            padding: 15px;
+
+            border: 2px solid #ffc1d8;
+            border-radius: 16px;
+            outline: none;
+
+            background: #fff5fa;
+            color: #a34c76;
+
+            font-family: inherit;
+            font-size: 14px;
+
+            margin-bottom: 15px;
+        }
+
+        textarea:focus {
+            border-color: #f58db7;
+        }
+
+        textarea::placeholder {
+            color: #d49ab3;
+        }
+
+        .back-button {
+            margin-top: 13px;
+            background: transparent;
+            border-color: #f5b4ce;
+        }
+
+        .primary-button {
+            background: #f58db7;
+            color: white;
+        }
+
+        .small-text {
+            font-size: 12px;
+            color: #c28aa4;
+            margin-top: 15px;
+            margin-bottom: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================
+           RESPONSIVE TABLET
+        ========================= */
+
+        @media screen and (max-width: 768px) {
+
+            body {
+                padding: 25px 20px;
+            }
+
+            .container {
+                max-width: 440px;
+                padding: 35px 25px;
+                border-radius: 27px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+        }
+
+
+        /* =========================
+           RESPONSIVE HP
+        ========================= */
+
+        @media screen and (max-width: 480px) {
+
+            body {
+                align-items: flex-start;
+                padding: 20px 15px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 100%;
+
+                padding: 28px 20px;
+
+                border-radius: 24px;
+            }
+
+            .decoration {
+                font-size: 26px;
+                margin-bottom: 17px;
+                letter-spacing: 6px;
+            }
+
+            .result-emoji {
+                font-size: 52px;
+                margin-bottom: 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+                line-height: 1.4;
+                margin-bottom: 10px;
+            }
+
+            p {
+                font-size: 13px;
+                line-height: 1.75;
+                margin-bottom: 21px;
+            }
+
+            .button-group {
+                gap: 11px;
+            }
+
+            button {
+                min-height: 46px;
+                padding: 13px 12px;
+                font-size: 13px;
+                border-radius: 14px;
+            }
+
+            textarea {
+                min-height: 120px;
+                padding: 13px;
+                font-size: 13px;
+                border-radius: 14px;
+            }
+
+            .small-text {
+                font-size: 11px;
+                margin-top: 14px;
+            }
+
+            .back-button {
+                margin-top: 11px;
+            }
+
+        }
+
+
+        /* =========================
+           HP LAYAR KECIL
+        ========================= */
+
+        @media screen and (max-width: 360px) {
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 24px 15px;
+                border-radius: 20px;
+            }
+
+            .decoration {
+                font-size: 23px;
+            }
+
+            .result-emoji {
+                font-size: 46px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            p {
+                font-size: 12px;
+            }
+
+            button {
+                font-size: 12px;
+                padding: 12px 10px;
+            }
+
+            textarea {
+                font-size: 12px;
+            }
+
+        }
+
+
+        /* =========================
+           LAYAR PENDEK
+        ========================= */
+
+        @media screen and (max-height: 600px) and (min-width: 481px) {
+
+            body {
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
 </head>
 
 <body>
 
 <main class="container">
 
-<!-- HALAMAN AWAL -->
-<section id="homePage" class="page active">
+    <!-- HALAMAN AWAL -->
+    <section id="homePage" class="page active">
 
-    <div class="decoration">♡ ✿ ♡</div>
+        <div class="decoration">♡ ✿ ♡</div>
 
-    <h1>How are you today?</h1>
+        <h1>How are you today?</h1>
 
-    <p>
-        Haii! Jangan lupa senyum hari ini yaa.
-        <br>
-        Gimana kabarmu hari ini? 💗
-    </p>
+        <p>
+            Haii! Jangan lupa senyum hari ini yaa.
+            <br>
+            Gimana kabarmu hari ini? 💗
+        </p>
 
-    <div class="button-group">
+        <div class="button-group">
 
-        <button onclick="showPage('baikPage')">
-            😊 Baik
+            <button onclick="showPage('baikPage')">
+                😊 Baik
+            </button>
+
+            <button onclick="showPage('senangPage')">
+                🥰 Senang sekali
+            </button>
+
+            <button onclick="showPage('sedihPage')">
+                🥺 Sedih
+            </button>
+
+        </div>
+
+        <p class="small-text">made with ♡ just for you</p>
+
+    </section>
+
+
+    <!-- HALAMAN BAIK -->
+    <section id="baikPage" class="page">
+
+        <div class="result-emoji">🌷</div>
+
+        <h1>Eumm, bagus dehh!</h1>
+
+        <p>
+            Senang dengarnya kamu baik-baik aja.
+            <br>
+            Tapi boleh tanya sesuatu nggak? Hehe...
+        </p>
+
+        <div id="baikContent"></div>
+
+        <button class="back-button" onclick="showPage('homePage')">
+            ← Kembali
         </button>
 
-        <button onclick="showPage('senangPage')">
-            🥰 Senang sekali
+    </section>
+
+
+    <!-- HALAMAN SENANG -->
+    <section id="senangPage" class="page">
+
+        <div class="result-emoji">🥰</div>
+
+        <h1>Wahhh, happy banget dong!</h1>
+
+        <p>
+            Emangnya apa yang bikin kamu senang sekali hari ini?
+            <br>
+            Ceritain dong, aku mau dengar! 💗
+        </p>
+
+        <textarea
+            id="senangStory"
+            placeholder="Hari ini aku senang karena..."
+        ></textarea>
+
+        <button class="primary-button" onclick="sendWhatsApp('senang')">
+            💌 Ceritakan ke aku
         </button>
 
-        <button onclick="showPage('sedihPage')">
-            🥺 Sedih
+        <button class="back-button" onclick="showPage('homePage')">
+            ← Kembali
         </button>
 
-    </div>
-
-    <p class="small-text">made with ♡ just for you</p>
-
-</section>
+    </section>
 
 
-<!-- HALAMAN BAIK -->
-<section id="baikPage" class="page">
+    <!-- HALAMAN SEDIH -->
+    <section id="sedihPage" class="page">
 
-    <div class="result-emoji">🌷</div>
+        <div class="result-emoji">🥺</div>
 
-    <h1>Eumm, bagus dehh!</h1>
+        <h1>Oh nooo, kenapa?</h1>
 
-    <p>
-        Senang dengarnya kamu baik-baik aja.
-        <br>
-        Tapi boleh tanya sesuatu nggak? Hehe...
-    </p>
+        <p>
+            Ada sesuatu yang bikin kamu sedih ya?
+            <br>
+            Kalau mau cerita, aku siap dengerin kok.
+            <br><br>
+            Kamu nggak harus selalu terlihat baik-baik saja.
+            Perasaanmu juga penting. ❤️
+        </p>
 
-    <div id="baikContent"></div>
+        <textarea
+            id="sedihStory"
+            placeholder="Aku sedih karena..."
+        ></textarea>
 
-    <button class="back-button" onclick="showPage('homePage')">
-        ← Kembali
-    </button>
+        <button class="primary-button" onclick="sendWhatsApp('sedih')">
+            ❤️ Aku mau cerita
+        </button>
 
-</section>
+        <button class="back-button" onclick="showPage('homePage')">
+            ← Kembali
+        </button>
 
-
-<!-- HALAMAN SENANG -->
-<section id="senangPage" class="page">
-
-    <div class="result-emoji">🥰</div>
-
-    <h1>Wahhh, happy banget dong!</h1>
-
-    <p>
-        Emangnya apa yang bikin kamu senang sekali hari ini?
-        <br>
-        Ceritain dong, aku mau dengar! 💗
-    </p>
-
-    <textarea
-        id="senangStory"
-        placeholder="Hari ini aku senang karena..."
-    ></textarea>
-
-    <button class="primary-button" onclick="sendWhatsApp('senang')">
-        💌 Ceritakan ke aku
-    </button>
-
-    <button class="back-button" onclick="showPage('homePage')">
-        ← Kembali
-    </button>
-
-</section>
+    </section>
 
 
-<!-- HALAMAN SEDIH -->
-<section id="sedihPage" class="page">
+    <!-- HALAMAN ENDING GOMBAL -->
+    <section id="endingPage" class="page">
 
-    <div class="result-emoji">🥺</div>
+        <div class="result-emoji">💗</div>
 
-    <h1>Oh nooo, kenapa?</h1>
+        <h1 id="endingTitle">Hehehe...</h1>
 
-    <p>
-        Ada sesuatu yang bikin kamu sedih ya?
-        <br>
-        Kalau mau cerita, aku siap dengerin kok.
-        <br><br>
-        Kamu nggak harus selalu terlihat baik-baik saja.
-        Perasaanmu juga penting. ❤️
-    </p>
+        <p id="endingMessage"></p>
 
-    <textarea
-        id="sedihStory"
-        placeholder="Aku sedih karena..."
-    ></textarea>
+        <button class="back-button" onclick="showPage('homePage')">
+            ↻ Mulai lagi
+        </button>
 
-    <button class="primary-button" onclick="sendWhatsApp('sedih')">
-        ❤️ Aku mau cerita
-    </button>
-
-    <button class="back-button" onclick="showPage('homePage')">
-        ← Kembali
-    </button>
-
-</section>
-
-
-<!-- HALAMAN ENDING GOMBAL -->
-<section id="endingPage" class="page">
-
-    <div class="result-emoji">💗</div>
-
-    <h1 id="endingTitle">Hehehe...</h1>
-
-    <p id="endingMessage"></p>
-
-    <button class="back-button" onclick="showPage('homePage')">
-        ↻ Mulai lagi
-    </button>
-
-</section>
+    </section>
 
 </main>
 
@@ -317,6 +493,7 @@ function showPage(pageId) {
 
 // DATA PERTANYAAN RANDOM
 const pertanyaan = [
+
     {
         question: "Kalau boleh memilih, kamu lebih suka sunrise atau sunset?",
         options: ["Sunrise 🌅", "Sunset 🌇"],
@@ -340,6 +517,7 @@ const pertanyaan = [
         options: ["Cokelat 🍫", "Es krim 🍦"],
         ending: "Aku punya satu pilihan lagi... kamu. EAAAAA 😭💗"
     }
+
 ];
 
 
@@ -361,21 +539,21 @@ function tampilkanPertanyaan() {
 
     const content = document.getElementById("baikContent");
 
-    content.innerHTML = \`
+    content.innerHTML = `
         <p style="font-weight:700; color:#d94f87;">
-            \${data.question}
+            ${data.question}
         </p>
 
         <div class="button-group">
-            \${data.options.map(function(option, index) {
-                return \`
+            ${data.options.map(function(option, index) {
+                return `
                     <button onclick="jawabPertanyaan()">
-                        \${option}
+                        ${option}
                     </button>
-                \`;
+                `;
             }).join("")}
         </div>
-    \`;
+    `;
 
 }
 
@@ -448,9 +626,8 @@ function sendWhatsApp(tipe) {
 
 // MULAI PERTANYAAN SAAT HALAMAN BAIK DIBUKA
 document.querySelector(
-    'button[onclick="showPage(\\'baikPage\\')"]'
+    'button[onclick="showPage(\'baikPage\')"]'
 ).addEventListener("click", mulaiPertanyaan);
-
 
 </script>
 
