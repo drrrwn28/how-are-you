@@ -1,31 +1,458 @@
-How Are You Today? ♡
-♡ ✿ ♡
-How are you today?
-Haii! Jangan lupa senyum hari ini yaa.
-Gimana kabarmu hari ini? 💗
-😊 Baik
-🥰 Senang sekali
-🥺 Sedih
-made with ♡ just for you
-🌷
-Eumm, bagus dehh!
-Senang dengarnya kamu baik-baik aja.
-Tapi boleh tanya sesuatu nggak? Hehe...
-← Kembali
-🥰
-Wahhh, happy banget dong!
-Emangnya apa yang bikin kamu senang sekali hari ini?
-Ceritain dong, aku mau dengar! 💗
-💌 Ceritakan ke aku
-← Kembali
-🥺
-Oh nooo, kenapa?
-Ada sesuatu yang bikin kamu sedih ya?
-Kalau mau cerita, aku siap dengerin kok.
-Kamu nggak harus selalu terlihat baik-baik saja.
-Perasaanmu juga penting. ❤️
-❤️ Aku mau cerita
-← Kembali
-💗
-Hehehe...
-↻ Mulai lagi
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Are You Today? ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe4ef, #ffd1e3, #fce7f3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 470px;
+    padding: 40px 28px;
+    background: #fffafd;
+    border: 2px solid white;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 40px #e78bb54d;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn .4s ease;
+}
+
+.decoration {
+    font-size: 30px;
+    color: #f28bb5;
+    margin-bottom: 20px;
+    letter-spacing: 8px;
+}
+
+h1 {
+    color: #d94f87;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #a66b86;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ffc1d8;
+    border-radius: 16px;
+    background: #ffe1ed;
+    color: #c94d80;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+button:hover {
+    background: #f58db7;
+    color: white;
+    border-color: #f58db7;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px #e78bb54d;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.result-emoji {
+    font-size: 60px;
+    margin-bottom: 18px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    padding: 15px;
+    border: 2px solid #ffc1d8;
+    border-radius: 16px;
+    outline: none;
+    background: #fff5fa;
+    color: #a34c76;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+textarea:focus {
+    border-color: #f58db7;
+}
+
+textarea::placeholder {
+    color: #d49ab3;
+}
+
+.back-button {
+    margin-top: 13px;
+    background: transparent;
+    border-color: #f5b4ce;
+}
+
+.primary-button {
+    background: #f58db7;
+    color: white;
+}
+
+.small-text {
+    font-size: 12px;
+    color: #c28aa4;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<!-- HALAMAN AWAL -->
+<section id="homePage" class="page active">
+
+    <div class="decoration">♡ ✿ ♡</div>
+
+    <h1>How are you today?</h1>
+
+    <p>
+        Haii! Jangan lupa senyum hari ini yaa.
+        <br>
+        Gimana kabarmu hari ini? 💗
+    </p>
+
+    <div class="button-group">
+
+        <button onclick="showPage('baikPage')">
+            😊 Baik
+        </button>
+
+        <button onclick="showPage('senangPage')">
+            🥰 Senang sekali
+        </button>
+
+        <button onclick="showPage('sedihPage')">
+            🥺 Sedih
+        </button>
+
+    </div>
+
+    <p class="small-text">made with ♡ just for you</p>
+
+</section>
+
+
+<!-- HALAMAN BAIK -->
+<section id="baikPage" class="page">
+
+    <div class="result-emoji">🌷</div>
+
+    <h1>Eumm, bagus dehh!</h1>
+
+    <p>
+        Senang dengarnya kamu baik-baik aja.
+        <br>
+        Tapi boleh tanya sesuatu nggak? Hehe...
+    </p>
+
+    <div id="baikContent"></div>
+
+    <button class="back-button" onclick="showPage('homePage')">
+        ← Kembali
+    </button>
+
+</section>
+
+
+<!-- HALAMAN SENANG -->
+<section id="senangPage" class="page">
+
+    <div class="result-emoji">🥰</div>
+
+    <h1>Wahhh, happy banget dong!</h1>
+
+    <p>
+        Emangnya apa yang bikin kamu senang sekali hari ini?
+        <br>
+        Ceritain dong, aku mau dengar! 💗
+    </p>
+
+    <textarea
+        id="senangStory"
+        placeholder="Hari ini aku senang karena..."
+    ></textarea>
+
+    <button class="primary-button" onclick="sendWhatsApp('senang')">
+        💌 Ceritakan ke aku
+    </button>
+
+    <button class="back-button" onclick="showPage('homePage')">
+        ← Kembali
+    </button>
+
+</section>
+
+
+<!-- HALAMAN SEDIH -->
+<section id="sedihPage" class="page">
+
+    <div class="result-emoji">🥺</div>
+
+    <h1>Oh nooo, kenapa?</h1>
+
+    <p>
+        Ada sesuatu yang bikin kamu sedih ya?
+        <br>
+        Kalau mau cerita, aku siap dengerin kok.
+        <br><br>
+        Kamu nggak harus selalu terlihat baik-baik saja.
+        Perasaanmu juga penting. ❤️
+    </p>
+
+    <textarea
+        id="sedihStory"
+        placeholder="Aku sedih karena..."
+    ></textarea>
+
+    <button class="primary-button" onclick="sendWhatsApp('sedih')">
+        ❤️ Aku mau cerita
+    </button>
+
+    <button class="back-button" onclick="showPage('homePage')">
+        ← Kembali
+    </button>
+
+</section>
+
+
+<!-- HALAMAN ENDING GOMBAL -->
+<section id="endingPage" class="page">
+
+    <div class="result-emoji">💗</div>
+
+    <h1 id="endingTitle">Hehehe...</h1>
+
+    <p id="endingMessage"></p>
+
+    <button class="back-button" onclick="showPage('homePage')">
+        ↻ Mulai lagi
+    </button>
+
+</section>
+
+</main>
+
+
+<script>
+
+// NOMOR WHATSAPP
+const nomorWA = "6285157877055";
+
+
+// FUNGSI PINDAH HALAMAN
+function showPage(pageId) {
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+}
+
+
+// DATA PERTANYAAN RANDOM
+const pertanyaan = [
+    {
+        question: "Kalau boleh memilih, kamu lebih suka sunrise atau sunset?",
+        options: ["Sunrise 🌅", "Sunset 🌇"],
+        ending: "Hmm, kalau aku sih lebih suka melihat senyummu. Hehehe 💗"
+    },
+
+    {
+        question: "Menurut kamu, apa hal paling indah di dunia?",
+        options: ["Pemandangan alam 🌷", "Langit malam ✨"],
+        ending: "Kalau menurutku, salah satu hal indah itu adalah bisa mengenal kamu. 🤭"
+    },
+
+    {
+        question: "Kalau bisa pergi ke mana saja, kamu mau ke mana?",
+        options: ["Pantai 🏖️", "Pegunungan 🏔️"],
+        ending: "Boleh juga. Tapi kayaknya ke mana pun bakal terasa menyenangkan kalau bareng kamu. WKWK 💗"
+    },
+
+    {
+        question: "Kamu lebih suka cokelat atau es krim?",
+        options: ["Cokelat 🍫", "Es krim 🍦"],
+        ending: "Aku punya satu pilihan lagi... kamu. EAAAAA 😭💗"
+    }
+];
+
+
+// MENAMPILKAN PERTANYAAN
+let indexPertanyaan = 0;
+
+function mulaiPertanyaan() {
+
+    indexPertanyaan = Math.floor(Math.random() * pertanyaan.length);
+
+    tampilkanPertanyaan();
+
+}
+
+
+function tampilkanPertanyaan() {
+
+    const data = pertanyaan[indexPertanyaan];
+
+    const content = document.getElementById("baikContent");
+
+    content.innerHTML = \`
+        <p style="font-weight:700; color:#d94f87;">
+            \${data.question}
+        </p>
+
+        <div class="button-group">
+            \${data.options.map(function(option, index) {
+                return \`
+                    <button onclick="jawabPertanyaan()">
+                        \${option}
+                    </button>
+                \`;
+            }).join("")}
+        </div>
+    \`;
+
+}
+
+
+function jawabPertanyaan() {
+
+    const data = pertanyaan[indexPertanyaan];
+
+    document.getElementById("endingTitle").textContent =
+        "EHEMMMM... 😳";
+
+    document.getElementById("endingMessage").textContent =
+        data.ending;
+
+    showPage("endingPage");
+
+}
+
+
+// WHATSAPP
+function sendWhatsApp(tipe) {
+
+    let cerita = "";
+
+    if (tipe === "senang") {
+
+        cerita = document.getElementById("senangStory").value.trim();
+
+    } else {
+
+        cerita = document.getElementById("sedihStory").value.trim();
+
+    }
+
+    if (cerita === "") {
+
+        alert("Ceritain sedikit dong, aku mau dengar! 💗");
+        return;
+
+    }
+
+    let pesan = "";
+
+    if (tipe === "senang") {
+
+        pesan =
+            "Haiii! Aku mau cerita nihh 🥰\n\n" +
+            cerita +
+            "\n\nMakasih udah mau dengerin ceritaku! 💗";
+
+    } else {
+
+        pesan =
+            "Hai... aku mau cerita sesuatu 🥺\n\n" +
+            cerita +
+            "\n\nMakasih ya udah menyediakan tempat buat aku cerita. ❤️";
+
+    }
+
+    const linkWA =
+        "https://wa.me/" +
+        nomorWA +
+        "?text=" +
+        encodeURIComponent(pesan);
+
+    window.open(linkWA, "_blank");
+
+}
+
+
+// MULAI PERTANYAAN SAAT HALAMAN BAIK DIBUKA
+document.querySelector(
+    'button[onclick="showPage(\\'baikPage\\')"]'
+).addEventListener("click", mulaiPertanyaan);
+
+
+</script>
+
+</body>
+</html>
